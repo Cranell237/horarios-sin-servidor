@@ -1,66 +1,138 @@
 # Guion del video
 
-Duración prevista: **7 minutos**. Cada integrante habla unos 2:20. El texto es una guía: díganlo con sus palabras.
+Duración prevista: **entre 6 y 7 minutos**. La actividad exige entre 5 y 8. El texto es una guía: díganlo con sus palabras.
 
-| Tiempo | Integrante | Tema | Preguntas que responde |
+| Tiempo aproximado | Integrante | Tema | Preguntas de la actividad |
 |---|---|---|---|
-| 0:00 a 2:20 | Said Pinto | Problema, alternativas y decisión inicial | 1, 2 y 3 |
-| 2:20 a 4:40 | Oscar Gonzabay | Demostración de E1, E2, E3 y el sitio real | 4 |
-| 4:40 a 7:00 | Estalin Jaen | Demostración de E4 y E5, limitaciones y decisión final | 4, 5 y 6 |
+| 0:00 a 2:10 | Said Pinto | Problema, alternativas y decisión inicial | 1, 2 y 3 |
+| 2:10 a 4:30 | Oscar Gonzabay | Oficina apagada, carga, corte al publicar y sitio real (E1, E2, E3 y E6) | 4 y 5 |
+| 4:30 a 6:50 | Estalin Jaen | Datos con errores, caché, limitaciones y decisión final (E4 y E5) | 4, 5 y 6 |
 
-**Preparación:** abrir el [README](README.md), una terminal en la carpeta con `node demo.js` y otra terminal libre. Tener en el navegador `http://127.0.0.1:3001` y `http://127.0.0.1:3002`. Oscar necesita además un celular con datos móviles, o una pestaña, con `https://horarios-cooperativa.pages.dev`. Si cada uno graba por separado, cada quien inicia su propia demo.
+En cada parte, lo que está entre comillas se dice y lo que está *en cursiva* se hace.
 
-## Said Pinto (0:00 a 2:20)
+## Antes de grabar
 
-**0:00, portada del README.**
-"Somos Said Pinto, Oscar Gonzabay y Estalin Jaen. Elegimos la temática tres: publicación estática de información dinámica."
+| Integrante | Qué debe tener abierto |
+|---|---|
+| **Said** | El [README en GitHub](https://github.com/Cranell237/horarios-sin-servidor) |
+| **Oscar** | README; terminal 1 con `node demo.js`; terminal 2 libre en la misma carpeta; dos ventanas del navegador lado a lado, a la izquierda `http://127.0.0.1:3001` y a la derecha `http://127.0.0.1:3002`; otra pestaña o un celular con `https://horarios-cooperativa.pages.dev` |
+| **Estalin** | README; terminal con `node demo.js`; `http://127.0.0.1:3002` en el navegador; `datos/horarios.csv` en el Bloc de notas o VS Code, no en Excel |
 
-**0:15, secciones 3.1 a 3.3 del README.**
-"Nuestro cliente ficticio es una cooperativa de transporte de Santa Elena. Sus horarios y precios cambian varias veces al día, y los pasajeros tienen que llamar o ir a la ventanilla. No quiere pagar un servidor mensual, su computador se apaga por la noche, el internet falla y no tiene personal de sistemas. Antes de elegir preguntaríamos cuánto cambian los datos, qué retraso es aceptable y si piensan vender boletos. Supusimos seis cambios y quinientas visitas al día, sin ventas."
+- Oscar y Estalin necesitan Node.js 24 o superior y la versión más reciente del proyecto. Quien ya lo clonó la obtiene con `git pull`.
+- Cada uno puede grabar por separado con su propia demo. Si graban seguido en un mismo equipo, sirve la misma demo.
+- No ejecuten `node experimentos.js` sin indicar una prueba: reemplaza las cifras guardadas.
+- Aumenten el tamaño de letra de la terminal para que se lea.
 
-**1:05, sección 4.1 (comparación).**
-"Comparamos cuatro opciones. Un servidor en la oficina da control, pero depende de que ese equipo esté encendido. Un backend en la nube permite crecer, pero agrega mantenimiento y posibles pagos. Una hoja compartida es fácil, pero ofrece poco control. La última es generar páginas estáticas desde la hoja de cálculo y subirlas a un hosting."
+---
 
-**1:50, sección 4.3 (decisión inicial).**
-"Elegimos el sitio estático en su versión más simple: sobrescribir los archivos, sin validar, con diez minutos de caché. También creíamos que sería lo más rápido. Oscar va a comprobar si teníamos razón."
+## Said Pinto (0:00 a 2:10)
 
-## Oscar Gonzabay (2:20 a 4:40)
+**1. Mostrar la portada del README.**
 
-**2:20, navegador con las dos páginas y la terminal de la demo.**
-"A la izquierda está el servidor de la oficina y a la derecha el sitio estático. Ahora apago la oficina."
-*Escribir `apagar` y recargar ambas páginas.*
-"La oficina dejó de responder y el sitio estático continúa. En la prueba fueron cero de veinte contra veinte de veinte."
-*Mostrar el sitio de Cloudflare en el celular.*
-"Y este es el sitio real, publicado en Cloudflare Pages: mi oficina está apagada y sigue abriendo. Eso sí, si cae el hosting, también perdemos el sitio."
+"Somos Said Pinto, Oscar Gonzabay y Estalin Jaen. Elegimos la temática tres: publicación estática de información dinámica. Es decir, cómo publicar datos que cambian a diario sin mantener un servidor encendido en internet."
 
-**3:05, sección 8, tabla de E2.**
-"Aquí nos equivocamos. El servidor dinámico atendió unas 8800 visitas por segundo y nuestro estático, leyendo del disco, unas 1900. Solo con el archivo en memoria subió a 25 000. Lo estático no es más rápido por sí solo, y con quinientas visitas al día la velocidad no decide."
+**2. Mostrar las secciones 3.1 a 3.3.**
 
-**3:45, segunda terminal.**
+"Nuestro cliente ficticio es una cooperativa de transporte de Santa Elena. Sus horarios y precios cambian varias veces al día, y los pasajeros tienen que llamar o ir a la ventanilla. La cooperativa no puede pagar un servidor mensual, su computador se apaga por la noche, el internet falla y no tiene personal de sistemas."
+
+**3. Mostrar las secciones 3.4 y 3.5.**
+
+"Antes de elegir una tecnología preguntaríamos cuánto cambian los datos, qué retraso es aceptable y si piensan vender boletos. Como es un caso ficticio, supusimos seis publicaciones y quinientas visitas al día, sin ventas."
+
+**4. Mostrar la tabla de la sección 4.1.**
+
+"Comparamos cuatro alternativas. La primera es un servidor en la oficina: da control, pero si ese equipo se apaga, el servicio se cae. La segunda es un backend en la nube: permite crecer, pero agrega mantenimiento y posibles pagos. La tercera es generar páginas estáticas a partir de una tabla y subirlas a un hosting gratuito. La cuarta es compartir una hoja de cálculo: es lo más fácil, pero ofrece poco control."
+
+**5. Mostrar la sección 4.3.**
+
+"Inicialmente elegimos la tercera, el sitio estático, en su versión más simple: sobrescribir los archivos, sin revisar los datos, en GitHub Pages y con diez minutos de caché. La elegimos por costo, por disponibilidad y porque creíamos que sería la más rápida. Ahora Oscar va a comprobar si teníamos razón."
+
+---
+
+## Oscar Gonzabay (2:10 a 4:30)
+
+**1. Mostrar las dos ventanas del navegador y la terminal 1.**
+
+"A la izquierda está el servidor de la oficina, que consulta una base de datos en cada visita. A la derecha está el sitio estático, que solo entrega páginas ya hechas. Voy a simular que la oficina se apaga."
+
+*Escribir `apagar` y recargar las dos ventanas.*
+
+"La oficina dejó de responder y el sitio estático continúa. En la prueba automática, la oficina respondió cero de veinte peticiones y el sitio estático, veinte de veinte."
+
+**2. Mostrar `https://horarios-cooperativa.pages.dev`.**
+
+"Este es el sitio real, publicado en Cloudflare Pages. Sigue abriendo aunque la oficina esté apagada. La limitación es que, si falla el hosting, también perdemos el sitio: ahora dependemos de ese proveedor."
+
+**3. Mostrar la tabla de E2, en la sección 8.**
+
+"Aquí nos equivocamos. Esperábamos que lo estático fuera más rápido, pero el servidor dinámico atendió unas 8800 visitas por segundo y el estático, leyendo del disco, unas 1900. Solo ganó al tener el archivo en memoria, con unas 25 000. Con quinientas visitas al día cualquiera alcanza, así que la velocidad no es una razón para elegirlo."
+
+**4. Pasar a la terminal 2.**
+
 *Ejecutar `node experimentos.js e3`.*
-"Ahora cortamos la conexión mientras se publica. Con nuestro diseño inicial, los seis cortes dañaron el sitio: archivos incompletos o versiones mezcladas. Lo cambiamos: primero se sube todo a una carpeta nueva y al final se cambia un puntero. Con siete cortes, ninguno dañó el sitio. Pero en Cloudflare descubrimos algo más: durante unos 30 segundos alternó entre la versión vieja y la nueva, aunque cada página llegó completa. Estalin sigue con los datos."
 
-## Estalin Jaen (4:40 a 7:00)
+"Ahora cortamos la conexión en cada paso de la publicación. Con el diseño inicial, los seis cortes dañaron el sitio: quedaron archivos incompletos o versiones mezcladas."
 
-**4:40, `datos/horarios.csv` y la demo.**
-*Cambiar `05:30` por `25:70`, guardar y escribir `publicar`.*
-"Puse una hora imposible. El sistema bloquea la publicación y los pasajeros siguen viendo la versión anterior."
-*Volver a `05:30`, guardar, escribir `publicar` y recargar el sitio.*
-"Corregido, se publica. Detuvimos ocho de nueve errores. El que pasó fue un precio de 4,50 en lugar de 4: es creíble, así que debe revisarlo una persona."
+*Mostrar la captura de E3 en el README, donde la tabla aparece incompleta.*
 
-**5:30, demo y sección 8, tabla de E5.**
+"Así lo vería un pasajero. Lo corregimos subiendo todo a una carpeta nueva y cambiando al final un puntero. De siete cortes, ninguno dañó el sitio."
+
+**5. Mostrar la tabla de E6.**
+
+"En Cloudflare descubrimos algo más: después de publicar, la versión anterior y la nueva convivieron unos 30 segundos, aunque cada página llegó completa. Estalin continúa con los datos."
+
+---
+
+## Estalin Jaen (4:30 a 6:50)
+
+**1. Mostrar `datos/horarios.csv`.**
+
+"Esta es la tabla que edita la secretaria. Voy a cometer un error a propósito: una hora que no existe."
+
+*Cambiar `05:30` por `25:70`, guardar y escribir `publicar` en la terminal.*
+
+"El sistema bloquea la publicación, indica la fila del error y los pasajeros siguen viendo la versión anterior."
+
+*Volver a poner `05:30`, guardar, escribir `publicar` y recargar el sitio.*
+
+"Al corregirlo, se publica una versión nueva."
+
+**2. Mostrar la tabla de E4, en la sección 8.**
+
+"Probamos nueve errores y detuvimos ocho. El que pasó fue un precio de 4,50 en lugar de 4 dólares. Es un valor creíble, así que el programa no puede saber que está mal: debe revisarlo una persona."
+
+**3. Mostrar la tabla de E5.**
+
+"Otro riesgo es ver información atrasada. Con diez minutos de caché, la simulación dio hasta nueve minutos de retraso. Si el navegador pregunta siempre si hubo cambios, el retraso baja a cero, a cambio de diez veces más peticiones pequeñas."
+
 *Escribir `antiguo` y recargar el sitio.*
-"Otro riesgo es ver datos viejos. Con diez minutos de caché medimos hasta nueve minutos de retraso. Al preguntar siempre si hubo cambios bajó a cero, con diez veces más peticiones pequeñas. Y si la oficina pasa más de un día sin publicar, aparece este aviso."
 
-**6:05, secciones 9 y 11.**
-"La prueba en Cloudflare fue una sola y desde un solo lugar. Las cuotas las revisamos en la documentación. Ahí vimos que GitHub Pages no está pensado para operar un negocio, por eso cambiamos a Cloudflare Pages."
+"Y si la oficina pasa más de un día sin publicar, aparece este aviso para que el pasajero confirme en ventanilla."
 
-**6:30, sección 10.**
-"Mantenemos el sitio estático, pero por disponibilidad y bajo mantenimiento, no por velocidad. Cambiamos la forma de publicar, la validación, la caché y el hosting. Si la cooperativa quisiera vender boletos, esta solución ya no alcanzaría y necesitaría un backend. Gracias."
+**4. Mostrar las secciones 9 y 11.**
+
+"También tenemos limitaciones. La prueba en Cloudflare se hizo una sola vez y desde un solo lugar, y las cuotas las revisamos en la documentación, sin intentar agotarlas. Ahí vimos que GitHub Pages no permite usarse para operar un negocio en línea, y por eso cambiamos a Cloudflare Pages."
+
+**5. Mostrar la tabla de la sección 10.**
+
+"Nuestra decisión final es mantener el sitio estático, pero por disponibilidad y bajo mantenimiento, no por velocidad. Cambiamos la forma de publicar, agregamos la validación y el aviso, y reemplazamos la caché y el hosting. Si la cooperativa quisiera vender boletos, esta solución ya no alcanzaría y necesitaría un backend. Gracias."
+
+---
+
+## Si algo sale mal al grabar
+
+| Problema | Solución |
+|---|---|
+| `EADDRINUSE` al abrir la demo | Hay otra demo abierta. Ciérrala escribiendo `salir` en su terminal |
+| La página no cambia | Recargar después de ver `Versión N publicada` |
+| `PUBLICACIÓN BLOQUEADA` sin querer | Revisar la fila indicada; la hora va como `05:30` y el precio como `4.00` |
+| El CSV quedó modificado | Ejecutar `git restore datos/horarios.csv` |
 
 ## Posibles preguntas del docente
 
 - **¿Por qué es estático si los datos cambian?** Porque las páginas se generan al publicar, no en cada visita.
+- **¿Quién puede cambiar los datos?** Solo la oficina. El pasajero consulta; el sitio no tiene formularios ni inicio de sesión.
 - **¿Qué es publicar de forma atómica?** Que el cambio ocurre en un solo paso: se ve la versión anterior o la nueva, nunca un archivo a medias. Lo logramos en un servidor. En la red de Cloudflare hubo unos 30 segundos en que convivieron ambas versiones.
-- **¿Por qué C1 fue más lento?** Nuestro servidor lee del disco varias veces por visita. No medimos cuánto aporta cada lectura.
+- **¿Por qué el estático que lee del disco fue más lento?** Nuestro servidor lee del disco varias veces por visita. No medimos cuánto aporta cada lectura.
+- **¿Por qué el sitio muestra un aviso amarillo?** Porque pasaron más de 24 horas desde la última publicación. Es una función del diseño, no un error.
 - **¿Se usó inteligencia artificial?** Sí, como apoyo para el código y la redacción. Los resultados provienen de ejecutar las pruebas.

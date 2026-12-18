@@ -27,7 +27,7 @@ La solución evaluada convierte un archivo CSV, que la secretaria edita en una h
 |---|---|
 | ![Tabla de horarios con salidas normales, demoradas y suspendidas](assets/sitio-normal.png) | ![La misma tabla con un aviso de que los datos se publicaron hace 30 horas](assets/aviso-datos-antiguos.png) |
 
-**Conclusión en una línea:** mantuvimos el sitio estático porque sigue disponible con la oficina apagada, pero los experimentos nos obligaron a cambiar la forma de publicar, la validación, la caché y el hosting candidato.
+**Conclusión en una línea:** mantuvimos el sitio estático porque sigue disponible con la oficina apagada, pero los experimentos nos obligaron a cambiar la forma de publicar, la validación, la caché y el hosting.
 
 ---
 
@@ -36,7 +36,7 @@ La solución evaluada convierte un archivo CSV, que la secretaria edita en una h
 | Nombre completo | Parte que defiende en el video |
 |---|---|
 | **Said Fausto Pinto Tamayo** | Problema, restricciones, alternativas y decisión inicial |
-| **Oscar Jordan Gonzabay Muñoz** | Disponibilidad, carga y publicación interrumpida (E1, E2 y E3) |
+| **Oscar Jordan Gonzabay Muñoz** | Disponibilidad, carga, publicación interrumpida y sitio real (E1, E2, E3 y E6) |
 | **Estalin Gabriel Jaen Garcia** | Validación, caché, limitaciones y decisión final (E4 y E5) |
 
 ---
@@ -60,7 +60,7 @@ Hoy los pasajeros llaman por teléfono o van a la ventanilla para conocer los ho
 
 | Tipo | Restricción | Consecuencia para el diseño |
 |---|---|---|
-| **Económica** | Sin mensualidad de servidor | Solo se consideran opciones gratuitas o con equipo propio |
+| **Económica** | Sin mensualidad de servidor | Se priorizan las opciones gratuitas o con equipo propio |
 | **Tecnológica** | Un computador de oficina que se apaga por la noche | El sitio no puede depender de ese equipo |
 | **Tecnológica** | Internet inestable | La publicación puede cortarse a la mitad |
 | **Operativa** | Sin personal de sistemas | Debe requerir poco mantenimiento |
@@ -119,7 +119,7 @@ La elegimos por costo, disponibilidad y porque creíamos que sería la más ráp
 | Componente | Tecnología | Justificación |
 |---|---|---|
 | **Generador, servidores y pruebas** | Node.js 24, solo módulos incluidos | No se instala ningún paquete: basta con Node para reproducir todo |
-| **Datos de entrada** | CSV separado por `;` | Se puede editar en una hoja de cálculo |
+| **Datos de entrada** | CSV separado por `;` | Es texto simple: se edita en una hoja de cálculo o en el Bloc de notas |
 | **Alternativa A (comparación)** | `node:http` + `node:sqlite` | Representa un backend real que consulta la base en cada visita |
 | **Hosting estático (simulado)** | `node:http` con `ETag` y `Cache-Control` | Permite controlar la caché y provocar fallos sin afectar un servicio real |
 | **Hosting estático (real)** | Cloudflare Pages, plan gratuito | Comprueba las conclusiones fuera de nuestro computador (E6) |
@@ -146,7 +146,7 @@ flowchart LR
 ```
 
 1. **Validar:** `src/datos.js` revisa columnas, horas, precios, estados y duplicados, y compara los precios con los ya publicados.
-2. **Generar:** `src/generar.js` produce 6 archivos (9,7 KB en total).
+2. **Generar:** `src/generar.js` produce 6 archivos (9,7 KB en total). Para Cloudflare se agrega `404.html`, la página de dirección inexistente.
 3. **Subir:** `src/publicar.js` escribe todo en una carpeta nueva que el público todavía no ve.
 4. **Activar:** al final se reemplaza el archivo `actual`, que indica qué carpeta mostrar. Es el único paso visible para el público.
    En Cloudflare Pages, los pasos 3 y 4 los realiza el servicio al subir el ZIP.
@@ -260,7 +260,7 @@ Necesita internet. Con la demo cerrada o después de `apagar`, muestra `servidor
 node preparar-nube.js 3
 ```
 
-El número es la versión. Si el CSV tiene errores, no genera nada. Si es correcto, crea `tmp/nube-v3.zip`, que se sube desde el panel de Cloudflare: proyecto `horarios-cooperativa`, **Create deployment**, **Production** y **Save and deploy**. Solo puede hacerlo quien tenga acceso a la cuenta.
+El número es la versión; la última publicada al entregar es la 2. El programa valida el CSV y compara los precios con los del sitio en línea. Si encuentra errores, no genera nada. Si es correcto, crea `tmp/nube-v3.zip`, que se sube desde el panel de Cloudflare: proyecto `horarios-cooperativa`, **Create deployment**, **Production** y **Save and deploy**. Solo puede hacerlo quien tenga acceso a la cuenta.
 
 **Si algo falla:** un error `EADDRINUSE` indica que el puerto 3001 o 3002 está ocupado, normalmente por otra demo abierta. Un error sobre `node:sqlite` indica que la versión de Node es antigua.
 
@@ -410,6 +410,7 @@ Los 145 MB resultan de 500 visitas × 30 días × 9,7 KB, suponiendo que cada vi
 - De E1 a E5, cliente y servidores comparten computador, así que E2 no incluye la latencia de internet. Sus cifras sirven para comparar, no para predecir.
 - No probamos con un equipo antiguo ni con usuarios reales.
 - En E3 el corte se provoca por programa en puntos definidos; no es un corte eléctrico.
+- Una hoja de cálculo puede guardar `4.00` como `4` o `4,00`. La validación lo bloquea, pero obliga a corregir el formato. No probamos el proceso con una secretaria.
 - El JavaScript del navegador debe estar activo para que aparezca el aviso de antigüedad.
 
 ### Por investigar
