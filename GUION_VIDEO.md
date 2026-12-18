@@ -45,7 +45,7 @@ En cada parte, lo que está entre comillas se dice y lo que está *en cursiva* s
 
 **5. Mostrar la sección 4.3.**
 
-"Inicialmente elegimos la tercera, el sitio estático, en su versión más simple: sobrescribir los archivos, sin revisar los datos, en GitHub Pages y con diez minutos de caché. La elegimos por costo, por disponibilidad y porque creíamos que sería la más rápida. Ahora Oscar va a comprobar si teníamos razón."
+"Inicialmente elegimos la tercera, el sitio estático, en su versión más simple: sobrescribir los archivos, sin revisar los datos y con diez minutos de caché. Al principio pensábamos alojarlo en GitHub Pages, pero lo descartamos y hoy está en Cloudflare Pages; al final explicamos por qué. Elegimos esta alternativa por costo, por disponibilidad y porque creíamos que sería la más rápida. Ahora Oscar va a comprobar si teníamos razón."
 
 ---
 
@@ -111,7 +111,7 @@ En cada parte, lo que está entre comillas se dice y lo que está *en cursiva* s
 
 **4. Mostrar las secciones 9 y 11.**
 
-"También tenemos limitaciones. La prueba en Cloudflare se hizo una sola vez y desde un solo lugar, y las cuotas las revisamos en la documentación, sin intentar agotarlas. Ahí vimos que GitHub Pages no permite usarse para operar un negocio en línea, y por eso cambiamos a Cloudflare Pages."
+"También tenemos limitaciones. La prueba en Cloudflare se hizo una sola vez y desde un solo lugar, y las cuotas las revisamos en la documentación, sin intentar agotarlas. Ahí vimos que GitHub Pages, nuestra idea inicial, no permite usarse para operar un negocio en línea. Por eso publicamos en Cloudflare Pages."
 
 **5. Mostrar la tabla de la sección 10.**
 
@@ -134,5 +134,6 @@ En cada parte, lo que está entre comillas se dice y lo que está *en cursiva* s
 - **¿Quién puede cambiar los datos?** Solo la oficina. El pasajero consulta; el sitio no tiene formularios ni inicio de sesión.
 - **¿Qué es publicar de forma atómica?** Que el cambio ocurre en un solo paso: se ve la versión anterior o la nueva, nunca un archivo a medias. Lo logramos en un servidor. En la red de Cloudflare hubo unos 30 segundos en que convivieron ambas versiones.
 - **¿Por qué el estático que lee del disco fue más lento?** Nuestro servidor lee del disco varias veces por visita. No medimos cuánto aporta cada lectura.
+- **¿Llegaron a usar GitHub Pages?** No. Fue la idea inicial y la descartamos al leer sus condiciones de uso. En GitHub solo está el código; el sitio está en Cloudflare Pages.
 - **¿Por qué el sitio muestra un aviso amarillo?** Porque pasaron más de 24 horas desde la última publicación. Es una función del diseño, no un error.
 - **¿Se usó inteligencia artificial?** Sí, como apoyo para el código y la redacción. Los resultados provienen de ejecutar las pruebas.
