@@ -1,0 +1,193 @@
+{
+  "fecha": "2026-12-18T16:01:31.796Z",
+  "sitio": "https://horarios-cooperativa.pages.dev",
+  "disponibilidad": {
+    "servidorOficina": "no responde",
+    "sitioPublico": "20/20",
+    "medianaMs": 22,
+    "maximoMs": 210
+  },
+  "cache": {
+    "cacheControl": "public, max-age=0, must-revalidate",
+    "revalidacion": 304,
+    "bytesRevalidacion": 0
+  },
+  "direccionInexistente": 200,
+  "cambioDeVersion": {
+    "paginas": [
+      "/",
+      "/ruta-R1",
+      "/ruta-R2",
+      "/ruta-R3",
+      "/ruta-R4",
+      "/horarios.json"
+    ],
+    "secuencia": [
+      {
+        "hora": "2026-12-18T16:01:32.601Z",
+        "clave": "1,1,1,1,1,1",
+        "rondas": 23
+      },
+      {
+        "hora": "2026-12-18T16:01:44.189Z",
+        "clave": "1,1,1,2,1,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:01:44.802Z",
+        "clave": "1,1,1,1,1,1",
+        "rondas": 5
+      },
+      {
+        "hora": "2026-12-18T16:01:47.314Z",
+        "clave": "1,1,1,2,1,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:01:47.821Z",
+        "clave": "1,1,1,1,1,1",
+        "rondas": 7
+      },
+      {
+        "hora": "2026-12-18T16:01:51.356Z",
+        "clave": "2,1,1,1,1,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:01:51.856Z",
+        "clave": "1,1,1,1,1,2",
+        "rondas": 3
+      },
+      {
+        "hora": "2026-12-18T16:01:53.379Z",
+        "clave": "1,1,1,1,1,1",
+        "rondas": 9
+      },
+      {
+        "hora": "2026-12-18T16:01:57.917Z",
+        "clave": "1,1,1,1,2,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:01:58.424Z",
+        "clave": "1,1,1,1,1,1",
+        "rondas": 8
+      },
+      {
+        "hora": "2026-12-18T16:02:02.468Z",
+        "clave": "1,1,1,2,1,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:02.967Z",
+        "clave": "1,1,1,1,1,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:03.467Z",
+        "clave": "2,2,2,1,2,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:03.967Z",
+        "clave": "1,2,2,2,2,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:04.468Z",
+        "clave": "1,2,1,2,2,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:04.973Z",
+        "clave": "2,2,2,2,2,2",
+        "rondas": 2
+      },
+      {
+        "hora": "2026-12-18T16:02:05.973Z",
+        "clave": "2,2,2,2,2,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:06.473Z",
+        "clave": "2,2,2,1,1,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:06.979Z",
+        "clave": "2,2,2,2,2,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:07.480Z",
+        "clave": "1,2,2,1,2,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:07.980Z",
+        "clave": "1,2,1,2,2,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:08.480Z",
+        "clave": "2,2,2,2,2,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:09.002Z",
+        "clave": "1,2,1,2,2,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:09.503Z",
+        "clave": "2,2,2,2,1,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:10.007Z",
+        "clave": "2,2,2,1,1,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:10.514Z",
+        "clave": "2,2,2,2,2,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:11.014Z",
+        "clave": "1,2,2,2,1,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:11.521Z",
+        "clave": "2,2,2,2,2,1",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:12.022Z",
+        "clave": "2,2,2,2,2,2",
+        "rondas": 6
+      },
+      {
+        "hora": "2026-12-18T16:02:15.056Z",
+        "clave": "2,2,2,2,1,2",
+        "rondas": 1
+      },
+      {
+        "hora": "2026-12-18T16:02:15.557Z",
+        "clave": "2,2,2,2,2,2",
+        "rondas": 74
+      }
+    ],
+    "resumen": {
+      "publicacionIniciada": "2026-12-18T16:01:41.779Z",
+      "origenDeEsaHora": "reloj del navegador, anotado justo antes de pulsar Save and deploy",
+      "rondas": 159,
+      "rondasConMezcla": 22,
+      "paginasIncompletasOConError": 0,
+      "segundosHastaPrimeraPaginaNueva": 2.4,
+      "segundosHastaUltimaPaginaAnterior": 33.3
+    }
+  },
+  "nota": "direccionInexistente se midió con la versión 1 publicada; con la versión 2, que incluye 404.html, respondió 404."
+}

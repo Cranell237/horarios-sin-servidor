@@ -1,0 +1,164 @@
+{
+  "fecha": "2026-12-18T15:43:12.720Z",
+  "equipo": "12th Gen Intel(R) Core(TM) i7-12650H, 16 GB RAM, win32, Node v24.18.0",
+  "e1": {
+    "filas": [
+      {
+        "alternativa": "A. Servidor en oficina",
+        "oficina encendida": "20/20",
+        "oficina apagada": "0/20"
+      },
+      {
+        "alternativa": "C. Sitio estático",
+        "oficina encendida": "20/20",
+        "oficina apagada": "20/20"
+      }
+    ],
+    "hostingCaido": "0/20"
+  },
+  "e2": {
+    "filas": [
+      {
+        "alternativa": "A. Dinámico (SQLite en disco)",
+        "visitas/s": 8780,
+        "p95 ms": "6.5",
+        "fallos": 0
+      },
+      {
+        "alternativa": "C1. Estático, lee disco por visita",
+        "visitas/s": 1862,
+        "p95 ms": "28.7",
+        "fallos": 0
+      },
+      {
+        "alternativa": "C2. Estático, archivo en memoria",
+        "visitas/s": 25183,
+        "p95 ms": "2.6",
+        "fallos": 0
+      }
+    ]
+  },
+  "e3": {
+    "filas": [
+      {
+        "publicación": "directa",
+        "puntos de corte": 6,
+        "archivo truncado": 6,
+        "versiones mezcladas": 5,
+        "sitio dañado": "6/6"
+      },
+      {
+        "publicación": "atómica",
+        "puntos de corte": 7,
+        "archivo truncado": 0,
+        "versiones mezcladas": 0,
+        "sitio dañado": "0/7"
+      }
+    ]
+  },
+  "e4": {
+    "filas": [
+      {
+        "caso": "hora imposible (25:70)",
+        "sin validar": "se publica",
+        "con validación": "bloqueado",
+        "motivo": "fila 2: hora inválida \"25:70\""
+      },
+      {
+        "caso": "precio vacío",
+        "sin validar": "se publica",
+        "con validación": "bloqueado",
+        "motivo": "fila 2: precio inválido \"\""
+      },
+      {
+        "caso": "precio negativo",
+        "sin validar": "se publica",
+        "con validación": "bloqueado",
+        "motivo": "fila 2: precio inválido \"-4.00\""
+      },
+      {
+        "caso": "coma decimal (4,00)",
+        "sin validar": "se publica",
+        "con validación": "bloqueado",
+        "motivo": "fila 2: precio inválido \"4,00\""
+      },
+      {
+        "caso": "horario duplicado",
+        "sin validar": "se publica",
+        "con validación": "bloqueado",
+        "motivo": "fila 3: horario duplicado R1|05:30"
+      },
+      {
+        "caso": "columna precio borrada",
+        "sin validar": "se publica",
+        "con validación": "bloqueado",
+        "motivo": "faltan columnas: precio"
+      },
+      {
+        "caso": "archivo sin filas",
+        "sin validar": "se publica",
+        "con validación": "bloqueado",
+        "motivo": "el archivo no tiene horarios"
+      },
+      {
+        "caso": "precio 40.00 en vez de 4.00",
+        "sin validar": "se publica",
+        "con validación": "bloqueado",
+        "motivo": "fila 2: el precio cambia más de 50 % (4.00 -> 40.00)"
+      },
+      {
+        "caso": "ruta R1 a 4.50 en vez de 4.00",
+        "sin validar": "se publica",
+        "con validación": "SE PUBLICA",
+        "motivo": "valor creíble: no se detecta"
+      }
+    ],
+    "bloqueados": "8/9",
+    "falsosPositivos": 0
+  },
+  "e5": {
+    "filas": [
+      {
+        "Cache-Control": "max-age=600",
+        "retraso medio (min)": "4.6",
+        "retraso máximo (min)": 9,
+        "consultas": 2940,
+        "peticiones al hosting": 294,
+        "descargas completas": 98,
+        "KB de contenido": "145"
+      },
+      {
+        "Cache-Control": "no-cache",
+        "retraso medio (min)": "0.0",
+        "retraso máximo (min)": 0,
+        "consultas": 2940,
+        "peticiones al hosting": 2940,
+        "descargas completas": 98,
+        "KB de contenido": "145"
+      }
+    ],
+    "avisos": [
+      {
+        "horas sin publicar": 1,
+        "aviso": "(ninguno)"
+      },
+      {
+        "horas sin publicar": 24,
+        "aviso": "(ninguno)"
+      },
+      {
+        "horas sin publicar": 25,
+        "aviso": "Atención: datos publicados hace 25 h. Confirme en ventanilla."
+      },
+      {
+        "horas sin publicar": 72,
+        "aviso": "Atención: datos publicados hace 72 h. Confirme en ventanilla."
+      }
+    ]
+  },
+  "tamanoBytes": {
+    "portada": 2468,
+    "total": 9672,
+    "archivos": 6
+  }
+}

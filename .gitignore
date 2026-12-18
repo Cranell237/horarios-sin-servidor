@@ -1,0 +1,9 @@
+node_modules/
+tmp/
+
+# Claude
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.claude.json
+.mcp.json

@@ -1,0 +1,51 @@
+Equipo: 12th Gen Intel(R) Core(TM) i7-12650H, 16 GB RAM, win32, Node v24.18.0
+Fecha: 2026-12-18T15:43:12.720Z
+
+E1. ADVERSA: se apaga el servidor de la oficina
+  alternativa             oficina encendida  oficina apagada
+  ----------------------  -----------------  ---------------
+  A. Servidor en oficina  20/20              0/20           
+  C. Sitio estático       20/20              20/20          
+  Límite: si cae el propio hosting estático responde 0/20.
+
+E2. Carga: 5000 visitas, 50 simultáneas, mediana de 5 repeticiones
+  alternativa                         visitas/s  p95 ms  fallos
+  ----------------------------------  ---------  ------  ------
+  A. Dinámico (SQLite en disco)       8780       6.5     0     
+  C1. Estático, lee disco por visita  1862       28.7    0     
+  C2. Estático, archivo en memoria    25183      2.6     0     
+
+E3. ADVERSA: la conexión se corta durante la publicación
+  publicación  puntos de corte  archivo truncado  versiones mezcladas  sitio dañado
+  -----------  ---------------  ----------------  -------------------  ------------
+  directa      6                6                 5                    6/6         
+  atómica      7                0                 0                    0/7         
+
+E4. ADVERSA: la secretaria guarda un CSV con errores
+  caso                           sin validar  con validación  motivo                                              
+  -----------------------------  -----------  --------------  ----------------------------------------------------
+  hora imposible (25:70)         se publica   bloqueado       fila 2: hora inválida "25:70"                       
+  precio vacío                   se publica   bloqueado       fila 2: precio inválido ""                          
+  precio negativo                se publica   bloqueado       fila 2: precio inválido "-4.00"                     
+  coma decimal (4,00)            se publica   bloqueado       fila 2: precio inválido "4,00"                      
+  horario duplicado              se publica   bloqueado       fila 3: horario duplicado R1|05:30                  
+  columna precio borrada         se publica   bloqueado       faltan columnas: precio                             
+  archivo sin filas              se publica   bloqueado       el archivo no tiene horarios                        
+  precio 40.00 en vez de 4.00    se publica   bloqueado       fila 2: el precio cambia más de 50 % (4.00 -> 40.00)
+  ruta R1 a 4.50 en vez de 4.00  se publica   SE PUBLICA      valor creíble: no se detecta                        
+  Bloqueados 8/9. Errores señalados en el CSV correcto: 0.
+
+E5. Información atrasada por la caché (peticiones reales, reloj simulado)
+  Cache-Control  retraso medio (min)  retraso máximo (min)  consultas  peticiones al hosting  descargas completas  KB de contenido
+  -------------  -------------------  --------------------  ---------  ---------------------  -------------------  ---------------
+  max-age=600    4.6                  9                     2940       294                    98                   145            
+  no-cache       0.0                  0                     2940       2940                   98                   145            
+  Oficina sin internet: el sitio sigue visible, pero envejece. Aviso al pasajero:
+  horas sin publicar  aviso                                                        
+  ------------------  -------------------------------------------------------------
+  1                   (ninguno)                                                    
+  24                  (ninguno)                                                    
+  25                  Atención: datos publicados hace 25 h. Confirme en ventanilla.
+  72                  Atención: datos publicados hace 72 h. Confirme en ventanilla.
+
+Tamaño: portada 2468 bytes; sitio 9672 bytes en 6 archivos.
