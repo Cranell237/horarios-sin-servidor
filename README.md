@@ -423,13 +423,7 @@ Los 145 MB resultan de 500 visitas × 30 días × 9,7 KB, suponiendo que cada vi
 
 ---
 
-## 12. Uso de inteligencia artificial
-
-Usamos herramientas de IA como apoyo para el código y la redacción, algo que la actividad permite. Los resultados provienen de ejecutar las pruebas y se pueden reproducir con la sección 7.
-
----
-
-## 13. Enlaces de entrega
+## 12. Enlaces de entrega
 
 - **Sitio en línea:** https://horarios-cooperativa.pages.dev
 - **Repositorio:** https://github.com/Cranell237/horarios-sin-servidor
