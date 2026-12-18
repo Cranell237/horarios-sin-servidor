@@ -5,7 +5,7 @@
 - [ ] Grabar el video (entre 5 y 8 minutos) con el [guion](GUION_VIDEO.md) y subirlo.
 - [x] Subir el código a un repositorio público: https://github.com/Cranell237/horarios-sin-servidor
 - [ ] Abrir los enlaces del video, el sitio y el repositorio en una ventana de incógnito. Si no abren, la entrega es inválida.
-- [ ] Completar `XX` y `[ENLACE VIDEO]` aquí, y el enlace del video en la sección 13 del [README](README.md).
+- [ ] Completar `XX` y `[ENLACE VIDEO]` aquí, y el enlace del video en la sección 12 del [README](README.md).
 - [ ] Publicar un solo tema en el foro.
 
 ---
