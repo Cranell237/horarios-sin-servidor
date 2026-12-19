@@ -6,14 +6,14 @@
 - [x] Subir el código a un repositorio público: https://github.com/Cranell237/horarios-sin-servidor
 - [x] Comprobar que el video, el sitio y el repositorio abren sin iniciar sesión.
 - [x] Agregar el enlace del video aquí y en la sección 12 del [README](README.md).
-- [ ] Completar `XX` con el número de grupo.
+- [x] Completar el número de grupo (02).
 - [ ] Publicar un solo tema en el foro.
 
 ---
 
 ## Texto para el foro
 
-**Asunto:** Grupo XX — Publicación estática de información dinámica
+**Asunto:** Grupo 02 — Publicación estática de información dinámica
 
 **Integrantes:**
 Said Fausto Pinto Tamayo
