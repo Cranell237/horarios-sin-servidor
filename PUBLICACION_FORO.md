@@ -2,10 +2,11 @@
 
 ## Pendiente antes de entregar (viernes 18 de diciembre de 2026, 23:59)
 
-- [ ] Grabar el video (entre 5 y 8 minutos) con el [guion](GUION_VIDEO.md) y subirlo.
+- [x] Grabar el video con el [guion](GUION_VIDEO.md) y subirlo. Dura 7 min 43 s.
 - [x] Subir el código a un repositorio público: https://github.com/Cranell237/horarios-sin-servidor
-- [ ] Abrir los enlaces del video, el sitio y el repositorio en una ventana de incógnito. Si no abren, la entrega es inválida.
-- [ ] Completar `XX` y `[ENLACE VIDEO]` aquí, y el enlace del video en la sección 12 del [README](README.md).
+- [x] Comprobar que el video, el sitio y el repositorio abren sin iniciar sesión.
+- [x] Agregar el enlace del video aquí y en la sección 12 del [README](README.md).
+- [ ] Completar `XX` con el número de grupo.
 - [ ] Publicar un solo tema en el foro.
 
 ---
@@ -36,10 +37,10 @@ Comparamos un servidor en la oficina, un backend en la nube, un sitio estático 
 Limitaciones: las cinco primeras pruebas se hicieron en un solo computador. La prueba en Cloudflare se realizó una vez y desde un solo lugar. Las cuotas se revisaron en la documentación oficial.
 
 **4. Decisión final**
-Mantuvimos el sitio estático por su disponibilidad y bajo mantenimiento, no por su velocidad. Modificamos la publicación (ahora atómica), agregamos validación y un aviso de datos antiguos, y reemplazamos la caché fija por revalidación. También cambiamos de GitHub Pages a Cloudflare Pages por las condiciones de uso, y comprobamos que funciona. Aceptamos una transición de unos 30 segundos entre versiones, porque cada página se entiende por sí sola. Si se vendieran boletos, haría falta un backend.
+Mantuvimos el sitio estático por su disponibilidad y bajo mantenimiento, no por su velocidad. Modificamos la publicación (ahora atómica), agregamos validación y un aviso de datos antiguos, y reemplazamos la caché fija por revalidación. También cambiamos de GitHub Pages, cuyas condiciones restringen el uso para negocios en línea, a Cloudflare Pages, y comprobamos que funciona. Aceptamos una transición de unos 30 segundos entre versiones, porque cada página se entiende por sí sola. Si se vendieran boletos, haría falta un backend.
 
 **5. Video explicativo y demostrativo**
-[ENLACE VIDEO]
+https://1drv.ms/v/c/b4a4ebd0e9c3a318/IQCBVeP3kpnsQa-9SE1jJznSAce4xxwLlvlmzWNrkODXOxo?e=rosFsG
 
 **6. Recursos y evidencias**
 Sitio en línea: https://horarios-cooperativa.pages.dev

@@ -427,7 +427,7 @@ Los 145 MB resultan de 500 visitas × 30 días × 9,7 KB, suponiendo que cada vi
 
 - **Sitio en línea:** https://horarios-cooperativa.pages.dev
 - **Repositorio:** https://github.com/Cranell237/horarios-sin-servidor
-- **Video explicativo y demostrativo (5 a 8 minutos):** *(agregar enlace público)*
+- **Video explicativo y demostrativo (5 a 8 minutos):** https://1drv.ms/v/c/b4a4ebd0e9c3a318/IQCBVeP3kpnsQa-9SE1jJznSAce4xxwLlvlmzWNrkODXOxo?e=rosFsG
 - **Guion de la defensa:** [GUION_VIDEO.md](GUION_VIDEO.md)
 - **Texto para el foro:** [PUBLICACION_FORO.md](PUBLICACION_FORO.md)
 - **Evidencias:** [resultados.json](evidencias/resultados.json) · [salida_experimentos.txt](evidencias/salida_experimentos.txt) · [resultados_nube.json](evidencias/resultados_nube.json)
