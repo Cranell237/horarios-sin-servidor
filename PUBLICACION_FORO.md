@@ -13,6 +13,8 @@
 
 ## Texto para el foro
 
+La versión enmarcada está en [foro.html](foro.html): se copia todo el archivo y se pega en el código fuente (`<>`) del editor de EVA. El texto siguiente es la versión sin formato.
+
 **Asunto:** Grupo 02 — Publicación estática de información dinámica
 
 **Integrantes:**

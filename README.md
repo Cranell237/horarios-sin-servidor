@@ -175,6 +175,7 @@ flowchart LR
 ├── demo.js                      # Demostración interactiva
 ├── GUION_VIDEO.md               # Guion de la defensa, por integrante
 ├── PUBLICACION_FORO.md          # Texto para el foro y lista de entrega
+├── foro.html                    # Texto para el foro con formato, para pegar en EVA
 └── README.md
 ```
 

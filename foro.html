@@ -1,0 +1,70 @@
+<meta charset="utf-8">
+<div style="max-width: 860px; border: 2px solid #1f4e79; background-color: #ffffff; color: #1d2733; padding: 20px; font-family: Arial, sans-serif; font-size: 15px; line-height: 1.5;">
+<div style="border-left: 8px solid #d99a00; background-color: #eef4fa; padding: 16px;">
+<p style="margin: 0; color: #5a6b7b; font-size: 13px;"><strong>GRUPO 02 | TEMÁTICA 03</strong></p>
+<h3 style="margin: 4px 0; color: #1f4e79; font-size: 24px;">Publicación estática de información dinámica</h3>
+<p style="margin: 0 0 10px 0;">Cómo publicar datos que cambian a diario sin mantener un servidor encendido.</p>
+<p style="margin: 0;"><strong>Integrantes:</strong> Said Fausto Pinto Tamayo, Oscar Jordan Gonzabay Muñoz y Estalin Gabriel Jaen Garcia</p>
+</div>
+<h4 style="background-color: #1f4e79; color: #ffffff; font-size: 17px; margin: 24px 0 12px 0; padding: 8px 12px;">1. Escenario empresarial</h4>
+<p style="margin: 0 0 12px 0;"><strong>Cliente ficticio:</strong> una cooperativa de transporte de Santa Elena que necesita publicar rutas, horarios, precios y estados que cambian varias veces al día. Hoy los pasajeros llaman o van a la ventanilla.</p>
+<table style="width: 100%; border-collapse: collapse; margin: 0 0 12px 0;">
+<tbody>
+<tr><td style="width: 50%; border: 1px solid #c5d3e0; border-top: 4px solid #1f4e79; background-color: #f7fafd; padding: 12px; vertical-align: top;"><strong style="color: #1f4e79;">Necesidades</strong>
+<ul style="margin: 6px 0 0 0; padding-left: 20px;">
+<li>Consultar los horarios a cualquier hora, incluso con la oficina cerrada.</li>
+<li>Actualizar los datos desde una hoja de cálculo, sin programar.</li>
+<li>Evitar que un error o un corte de internet dañe la página.</li>
+<li>Saber si la información es reciente.</li>
+</ul></td>
+<td style="width: 50%; border: 1px solid #c5d3e0; border-top: 4px solid #9a5b00; background-color: #fffaf0; padding: 12px; vertical-align: top;"><strong style="color: #9a5b00;">Restricciones</strong>
+<ul style="margin: 6px 0 0 0; padding-left: 20px;">
+<li><strong>Económica:</strong> no puede pagar un servidor mensual.</li>
+<li><strong>Tecnológica:</strong> su computador se apaga por la noche y su internet es inestable.</li>
+<li><strong>Operativa:</strong> no tiene personal de sistemas.</li>
+</ul></td></tr>
+</tbody>
+</table>
+<p style="margin: 0 0 12px 0;"><strong>Supuestos:</strong> 6 publicaciones y 500 visitas diarias, sin datos personales ni venta de boletos.</p>
+<h4 style="background-color: #1f4e79; color: #ffffff; font-size: 17px; margin: 24px 0 12px 0; padding: 8px 12px;">2. Alternativas consideradas</h4>
+<table style="width: 100%; border-collapse: collapse; margin: 0 0 12px 0;">
+<tbody>
+<tr><th style="background-color: #e3ecf5; border: 1px solid #c5d3e0; padding: 8px; text-align: left; color: #1f4e79;">Alternativa</th><th style="background-color: #e3ecf5; border: 1px solid #c5d3e0; padding: 8px; text-align: left; color: #1f4e79;">A favor</th><th style="background-color: #e3ecf5; border: 1px solid #c5d3e0; padding: 8px; text-align: left; color: #1f4e79;">En contra</th></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">A. Servidor en la oficina</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Control propio</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Si el equipo se apaga, el servicio se cae</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">B. Backend en la nube</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Permite crecer y vender boletos</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Más mantenimiento y posibles pagos</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;"><strong>C. Sitio estático generado desde un CSV (elegida)</strong></td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Cabe en un plan gratuito y no depende de la oficina</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">No sirve para vender boletos</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">D. Hoja de cálculo compartida</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Es la más fácil</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Poco control y riesgo de dar permisos de más</td></tr>
+</tbody>
+</table>
+<p style="margin: 0 0 12px 0;"><strong>Decisión inicial:</strong> sitio estático en GitHub Pages, sobrescribiendo los archivos, sin validar los datos y con 10 minutos de caché.</p>
+<h4 style="background-color: #1f4e79; color: #ffffff; font-size: 17px; margin: 24px 0 12px 0; padding: 8px 12px;">3. Experimentación</h4>
+<table style="width: 100%; border-collapse: collapse; margin: 0 0 12px 0;">
+<tbody>
+<tr><th style="background-color: #e3ecf5; border: 1px solid #c5d3e0; padding: 8px; text-align: left; color: #1f4e79;">Prueba</th><th style="background-color: #e3ecf5; border: 1px solid #c5d3e0; padding: 8px; text-align: left; color: #1f4e79;">Resultado</th><th style="background-color: #e3ecf5; border: 1px solid #c5d3e0; padding: 8px; text-align: left; color: #1f4e79;">Qué aprendimos</th></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">E1. Oficina apagada</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Servidor de la oficina: 0/20 peticiones. Sitio estático: <strong>20/20</strong></td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">El sitio no depende de la oficina</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">E2. Carga de visitas</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Dinámico: 8780 visitas/s. Estático desde disco: 1862. Estático en memoria: 25 183</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Lo estático no siempre fue más rápido</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">E3. Corte al publicar</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Método inicial: dañó el sitio en 6 de 6 cortes. Método atómico: <strong>0 de 7</strong></td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Había que cambiar la forma de publicar</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">E4. Datos con errores</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">La validación bloqueó <strong>8 de 9</strong> casos</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">No detecta un precio equivocado pero creíble</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">E5. Información atrasada</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Caché de 10 minutos: hasta 9 minutos de retraso. Con revalidación: 0</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">El costo es hacer 10 veces más peticiones</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">E6. Sitio real en Cloudflare Pages</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;"><strong>20/20</strong> con la oficina apagada. La versión anterior y la nueva convivieron hasta 33,3 s</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Ninguna página llegó incompleta</td></tr>
+</tbody>
+</table>
+<p style="background-color: #fff6dd; border-left: 4px solid #d99a00; margin: 0 0 12px 0; padding: 10px 12px;"><strong>Limitaciones:</strong> las cinco primeras pruebas se hicieron en un solo computador. La prueba en Cloudflare se realizó una vez y desde un solo lugar. Las cuotas se revisaron en la documentación oficial.</p>
+<h4 style="background-color: #1f4e79; color: #ffffff; font-size: 17px; margin: 24px 0 12px 0; padding: 8px 12px;">4. Decisión final</h4>
+<p style="margin: 0 0 12px 0;">Mantuvimos el sitio estático por su <strong>disponibilidad y bajo mantenimiento, no por su velocidad</strong>.</p>
+<table style="width: 100%; border-collapse: collapse; margin: 0 0 12px 0;">
+<tbody>
+<tr><th style="background-color: #e3ecf5; border: 1px solid #c5d3e0; padding: 8px; text-align: left; color: #1f4e79;">Antes</th><th style="background-color: #e3ecf5; border: 1px solid #c5d3e0; padding: 8px; text-align: left; color: #1f4e79;">Ahora</th></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Sobrescribir los archivos uno por uno</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Publicación atómica</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Publicar sin revisar los datos</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Validar y bloquear si hay errores</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Caché fija de 10 minutos</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Revalidación en cada visita</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Sin aviso de antigüedad</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Aviso cuando los datos tienen más de 24 horas</td></tr>
+<tr><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">GitHub Pages, cuyas condiciones restringen el uso para negocios en línea</td><td style="border: 1px solid #c5d3e0; padding: 8px; vertical-align: top;">Cloudflare Pages, donde comprobamos que funciona</td></tr>
+</tbody>
+</table>
+<p style="margin: 0 0 12px 0;">Aceptamos una transición de unos 30 segundos entre versiones, porque cada página se entiende por sí sola. Si se vendieran boletos, haría falta un backend.</p>
+<h4 style="background-color: #1f4e79; color: #ffffff; font-size: 17px; margin: 24px 0 12px 0; padding: 8px 12px;">5. Video explicativo y demostrativo</h4>
+<p style="margin: 0 0 12px 0;"><a href="https://1drv.ms/v/c/b4a4ebd0e9c3a318/IQCBVeP3kpnsQa-9SE1jJznSAce4xxwLlvlmzWNrkODXOxo?e=rosFsG" target="_blank" rel="noopener" style="color: #1f4e79; font-weight: bold;">Ver el video (7 min 43 s)</a><br><a href="https://1drv.ms/v/c/b4a4ebd0e9c3a318/IQCBVeP3kpnsQa-9SE1jJznSAce4xxwLlvlmzWNrkODXOxo?e=rosFsG" target="_blank" rel="noopener" style="color: #1f4e79; font-weight: bold;">https://1drv.ms/v/c/b4a4ebd0e9c3a318/IQCBVeP3kpnsQa-9SE1jJznSAce4xxwLlvlmzWNrkODXOxo?e=rosFsG</a></p>
+<h4 style="background-color: #1f4e79; color: #ffffff; font-size: 17px; margin: 24px 0 12px 0; padding: 8px 12px;">6. Recursos y evidencias</h4>
+<p style="margin: 0 0 12px 0;"><strong>Sitio en línea:</strong> <a href="https://horarios-cooperativa.pages.dev" target="_blank" rel="noopener" style="color: #1f4e79; font-weight: bold;">https://horarios-cooperativa.pages.dev</a><br><strong>Código, pruebas y evidencias:</strong> <a href="https://github.com/Cranell237/horarios-sin-servidor" target="_blank" rel="noopener" style="color: #1f4e79; font-weight: bold;">https://github.com/Cranell237/horarios-sin-servidor</a></p>
+</div>
